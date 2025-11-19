@@ -1,4 +1,4 @@
-package server.io.messages;
+package shared.messages;
 
 public class Message {
     public MessageType type;

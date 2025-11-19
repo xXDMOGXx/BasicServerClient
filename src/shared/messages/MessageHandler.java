@@ -1,6 +1,6 @@
-package server.io.messages;
+package shared.messages;
 
-import java.util.Vector;
+import java.util.ArrayList;
 
 // This one is a bit of a doozy. Hard to explain, you can just
 // treat it as a black box. It works, it does its job, don't worry about it
@@ -29,7 +29,7 @@ public class MessageHandler {
     }
 
     // Turns a message read over the socket back into a Message object
-    public static Message decode(Vector<Integer> buffer) {
+    public static Message decode(ArrayList<Integer> buffer) {
         MessageType type = MessageType.fromInt(buffer.get(0));
         if (buffer.size() > 1) {
             int[] values = new int[buffer.size()-1];
@@ -42,10 +42,12 @@ public class MessageHandler {
         }
     }
 
+    // Sends a message with just a type (useful for commands)
     public static Message construct(MessageType type) {
         return new Message(type);
     }
 
+    // Sends a message with a type and an array of data (useful for sending info)
     public static Message construct(MessageType type, int[] values) {
         return new Message(type, values);
     }
